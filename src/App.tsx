@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AiExplainPanel } from "./components/AiExplainPanel";
 import { GhostIcon } from "./components/GhostIcon";
 import { GhostInspector } from "./components/GhostInspector";
 import { GhostText } from "./components/GhostText";
@@ -174,6 +175,11 @@ export function App() {
               </div>
 
               <NextSteps result={scanResult} />
+
+              <AiExplainPanel
+                scannedText={scannedText}
+                flagTypes={Array.from(new Set(scanResult.findings.map((f) => f.type)))}
+              />
             </div>
           )}
         </div>

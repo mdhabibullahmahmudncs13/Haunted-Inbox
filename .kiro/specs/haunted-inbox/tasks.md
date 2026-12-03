@@ -8,5 +8,6 @@
 - [x] Write unit tests, negation tests, and `fast-check` property-based tests
 - [x] Build Dark Haunted Mailroom UI (`MessageInput`, `RiskBadge`, `GhostText`, `GhostInspector`, `NextSteps`)
 - [x] Verify tests and production build
+- [x] Add consent-gated P1 AI explanation endpoint (`api/explain.ts`) and UI panel (`AiExplainPanel`)
 - [ ] Verify 360 px mobile layout & reduced motion in browser
 - [ ] Deploy to Vercel and complete Kiroween submission assets (demo video, Devpost write-up)
