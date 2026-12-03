@@ -1,4 +1,4 @@
-import { FLAG_META } from "../data/flags";
+import { getLocalizedFlagMeta, UI_COPY, type UiLang } from "../data/i18n";
 import { buildTextSegments } from "../scanner/ranges";
 import type { Finding, FlagType } from "../scanner/types";
 import { GhostIcon } from "./GhostIcon";
@@ -7,6 +7,7 @@ interface GhostTextProps {
   text: string;
   findings: Finding[];
   selectedFinding: Finding | null;
+  lang: UiLang;
   onSelectFinding: (finding: Finding) => void;
 }
 
@@ -28,8 +29,10 @@ export function GhostText({
   text,
   findings,
   selectedFinding,
+  lang,
   onSelectFinding,
 }: GhostTextProps) {
+  const copy = UI_COPY[lang];
   const segments = buildTextSegments(text, findings);
 
   return (
@@ -43,12 +46,13 @@ export function GhostText({
             <GhostIcon className="w-4 h-4 animate-ghost-float" />
           </span>
           <h2 id="letter-heading" className="text-[18px] sm:text-[22px] font-medium text-[#050038]">
-            Inspected Message Board
+            {copy.boardHeading}
           </h2>
         </div>
 
         <span className="inline-flex items-center px-3 py-1 rounded-full text-[13px] font-semibold bg-[#fff8d6] text-[#5c4800]">
-          {findings.length} {findings.length === 1 ? "ghost" : "ghosts"} found
+          {findings.length} {findings.length === 1 ? copy.ghostSingular : copy.ghostPlural}{" "}
+          {copy.foundWord}
         </span>
       </div>
 
@@ -61,7 +65,7 @@ export function GhostText({
           }
 
           const isSelected = seg.findings.some((f) => isSameFinding(f, selectedFinding));
-          const meta = FLAG_META[primary.type];
+          const meta = getLocalizedFlagMeta(primary.type, lang);
           const colorClasses = STICKY_HIGHLIGHT_STYLE[primary.type];
 
           return (
@@ -70,7 +74,7 @@ export function GhostText({
               type="button"
               onClick={() => onSelectFinding(primary)}
               aria-expanded={isSelected}
-              aria-label={`${meta.label}: ${seg.text}. Tap to read explanation.`}
+              aria-label={`${meta.label}: ${seg.text}`}
               className={`inline align-baseline text-left rounded-[6px] border px-1.5 py-0.5 mx-0.5 transition-all duration-150 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#4262ff] ${colorClasses} ${
                 isSelected ? "ring-2 ring-[#4262ff] shadow-card" : ""
               }`}
@@ -86,7 +90,7 @@ export function GhostText({
         <div className="mt-4 flex flex-wrap gap-2" aria-label="Quick ghost list">
           {findings.map((finding, idx) => {
             const active = isSameFinding(finding, selectedFinding);
-            const meta = FLAG_META[finding.type];
+            const meta = getLocalizedFlagMeta(finding.type, lang);
             return (
               <button
                 key={`${finding.type}-${finding.start}-${finding.end}-${idx}`}

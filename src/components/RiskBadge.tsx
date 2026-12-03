@@ -1,20 +1,23 @@
 import { AlertTriangle, Eye, ShieldAlert } from "lucide-react";
 import { FLAG_META } from "../data/flags";
+import { getLocalizedFlagMeta, UI_COPY, type UiLang } from "../data/i18n";
 import type { FlagType, ScanResult } from "../scanner/types";
 
 interface RiskBadgeProps {
   result: ScanResult;
+  lang: UiLang;
   onSelectFlagType?: (type: FlagType) => void;
 }
 
-export function RiskBadge({ result, onSelectFlagType }: RiskBadgeProps) {
+export function RiskBadge({ result, lang, onSelectFlagType }: RiskBadgeProps) {
+  const copy = UI_COPY[lang];
   const uniqueTypes = Array.from(new Set(result.findings.map((f) => f.type)));
 
   const config =
     result.level === "high"
       ? {
-          title: "High Risk",
-          subtitle: "Strong scam signals detected. Do not reply, pay, or share codes.",
+          title: copy.riskHighTitle,
+          subtitle: copy.riskHighSub,
           cardClass: "bg-[#fef1f2] border-[#d92d47]",
           pillClass: "bg-[#d92d47] text-white",
           iconWrap: "bg-white border-[#d92d47]/40 text-[#d92d47]",
@@ -23,8 +26,8 @@ export function RiskBadge({ result, onSelectFlagType }: RiskBadgeProps) {
         }
       : result.level === "medium"
         ? {
-            title: "Medium Risk",
-            subtitle: "Suspicious signs found. Verify through an official app before acting.",
+            title: copy.riskMedTitle,
+            subtitle: copy.riskMedSub,
             cardClass: "bg-[#fff8d6] border-[#f2be16]",
             pillClass: "bg-[#ffd02f] text-[#050038]",
             iconWrap: "bg-white border-[#f2be16] text-[#5c4800]",
@@ -32,9 +35,8 @@ export function RiskBadge({ result, onSelectFlagType }: RiskBadgeProps) {
             Icon: AlertTriangle,
           }
         : {
-            title: "No known red flags",
-            subtitle:
-              "Our rules found no known red flags here—never treat any unexpected message as guaranteed safe.",
+            title: copy.riskNoneTitle,
+            subtitle: copy.riskNoneSub,
             cardClass: "bg-[#dcf7f3] border-[#2dd4bf]",
             pillClass: "bg-[#0f574f] text-white",
             iconWrap: "bg-white border-[#2dd4bf] text-[#0f574f]",
@@ -62,7 +64,7 @@ export function RiskBadge({ result, onSelectFlagType }: RiskBadgeProps) {
               <span
                 className={`inline-flex items-center px-3 py-1 rounded-full text-[13px] font-semibold ${config.pillClass}`}
               >
-                Score {result.score}/100
+                {copy.scoreLabel} {result.score}/100
               </span>
             </div>
             <p className="mt-1 text-[14px] sm:text-[16px] text-[#1e1a4d] leading-[1.5]">
@@ -82,7 +84,7 @@ export function RiskBadge({ result, onSelectFlagType }: RiskBadgeProps) {
       {uniqueTypes.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-2" aria-label="Detected red flag summary">
           {uniqueTypes.map((type) => {
-            const meta = FLAG_META[type];
+            const meta = getLocalizedFlagMeta(type, lang);
             return (
               <button
                 key={type}
@@ -91,7 +93,7 @@ export function RiskBadge({ result, onSelectFlagType }: RiskBadgeProps) {
                 className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-white border border-[#c7c5d6] text-[#050038] active:bg-[#f5f5f8] cursor-pointer"
               >
                 <span>{meta.label}</span>
-                <span className="font-semibold text-[#4262ff]">+{meta.points}</span>
+                <span className="font-semibold text-[#4262ff]">+{FLAG_META[type].points}</span>
               </button>
             );
           })}

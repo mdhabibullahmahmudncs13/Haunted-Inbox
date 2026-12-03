@@ -20,6 +20,8 @@ Fake mobile-wallet alerts, OTP traps, lottery prizes, and urgent courier message
   - `impersonation` (15 pts) — unverified mobile-wallet, bank, courier, or support claims
 - **Risk thresholds:** `60–100` → **High Risk**, `1–59` → **Medium Risk**, `0` → **No known red flags**.
 - **Tailored next steps:** Deduplicated action checklist matched to the detected flags.
+- **Bangla UI toggle (`EN | বাংলা`):** Switches all interface labels, ghost explanations, risk levels, and next-step advice between English and Bangla.
+- **Shareable warning card (`ShareWarningCard`):** Copies a sanitized warning summary or downloads a PNG card while automatically omitting phone numbers, codes, and links.
 - **Optional AI explanation (`api/explain.ts`):** Consent-gated second-opinion summary via **OpenRouter** (or Gemini / OpenAI fallback) over masked text (`[REDACTED_LINK]`, `[REDACTED_PHONE]`, `[REDACTED_CODE]`). If unconfigured, rate-limited, or offline, rule-based ghosts and next steps remain unaffected.
 
 ## Safety & Privacy Boundaries
@@ -39,9 +41,9 @@ haunted-inbox/
 │   └── explain.ts           # P1 serverless AI endpoint (OpenRouter / Gemini / OpenAI)
 ├── docs/                    # PRD, Architecture, and DESIGN.md
 ├── src/
-│   ├── components/          # MessageInput, RiskBadge, GhostText, GhostInspector, NextSteps, AiExplainPanel
-│   ├── data/                # Flag metadata & made-up multilingual samples
-│   ├── scanner/             # Normalizer, 6 rule modules, scorer, masker, segment builder
+│   ├── components/          # MessageInput, RiskBadge, GhostText, GhostInspector, NextSteps, ShareWarningCard, AiExplainPanel
+│   ├── data/                # Flag metadata, EN/BN i18n dictionary, and made-up samples
+│   ├── scanner/             # Normalizer, 6 rule modules, scorer, masker, share sanitizer, segment builder
 │   ├── App.tsx
 │   └── main.tsx
 ├── tests/                   # Unit, API, negation, and fast-check property tests

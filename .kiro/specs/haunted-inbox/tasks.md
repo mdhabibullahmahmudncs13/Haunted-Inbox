@@ -9,5 +9,6 @@
 - [x] Build Dark Haunted Mailroom UI (`MessageInput`, `RiskBadge`, `GhostText`, `GhostInspector`, `NextSteps`)
 - [x] Verify tests and production build
 - [x] Add consent-gated P1 AI explanation endpoint (`api/explain.ts`) and UI panel (`AiExplainPanel`)
+- [x] Add P1 Bangla UI toggle (`EN / বাংলা`) and shareable warning card (`ShareWarningCard`) omitting phones/links
 - [ ] Verify 360 px mobile layout & reduced motion in browser
 - [ ] Deploy to Vercel and complete Kiroween submission assets (demo video, Devpost write-up)

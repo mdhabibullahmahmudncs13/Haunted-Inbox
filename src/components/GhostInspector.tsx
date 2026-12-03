@@ -1,13 +1,16 @@
-import { FLAG_META } from "../data/flags";
+import { getLocalizedFlagMeta, UI_COPY, type UiLang } from "../data/i18n";
 import type { Finding } from "../scanner/types";
 import { GhostIcon } from "./GhostIcon";
 
 interface GhostInspectorProps {
   finding: Finding | null;
   totalFindings: number;
+  lang: UiLang;
 }
 
-export function GhostInspector({ finding, totalFindings }: GhostInspectorProps) {
+export function GhostInspector({ finding, totalFindings, lang }: GhostInspectorProps) {
+  const copy = UI_COPY[lang];
+
   if (!finding) {
     return (
       <section
@@ -19,19 +22,17 @@ export function GhostInspector({ finding, totalFindings }: GhostInspectorProps) 
             <GhostIcon className="w-4 h-4" />
           </span>
           <h2 id="inspector-heading" className="text-[18px] font-medium text-[#050038]">
-            Ghost Explanation
+            {copy.inspectorHeading}
           </h2>
         </div>
         <p className="mt-3 text-[14px] sm:text-[16px] text-[#4c4969] leading-[1.5]">
-          {totalFindings > 0
-            ? "Tap any sticky highlight on the message board to inspect why it was flagged."
-            : "No ghosts appeared for this message. Still verify unexpected links, phone numbers, or urgent requests before replying."}
+          {totalFindings > 0 ? copy.inspectorEmptyWithFlags : copy.inspectorEmptyNone}
         </p>
       </section>
     );
   }
 
-  const meta = FLAG_META[finding.type];
+  const meta = getLocalizedFlagMeta(finding.type, lang);
 
   return (
     <section
@@ -45,7 +46,7 @@ export function GhostInspector({ finding, totalFindings }: GhostInspectorProps) 
         </span>
 
         <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[13px] font-semibold bg-[#ffd02f] text-[#050038]">
-          +{finding.points} pts
+          +{finding.points} {copy.ptsSuffix}
         </span>
       </div>
 
@@ -58,14 +59,14 @@ export function GhostInspector({ finding, totalFindings }: GhostInspectorProps) 
       </div>
 
       <p className="mt-3 text-[14px] sm:text-[16px] text-[#1e1a4d] leading-[1.5]">
-        {finding.explanation}
+        {meta.explanation}
       </p>
 
       <div className="mt-4 rounded-[12px] bg-white border border-[#e2e0ec] p-3.5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.5px] text-[#4262ff] mb-1">
-          What to do for this flag
+          {copy.inspectorWhatToDo}
         </p>
-        <p className="text-[14px] text-[#050038] leading-[1.5]">{finding.advice}</p>
+        <p className="text-[14px] text-[#050038] leading-[1.5]">{meta.advice}</p>
       </div>
     </section>
   );
