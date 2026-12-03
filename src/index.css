@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  --brand-yellow: #ffd02f;
+  --brand-yellow-deep: #f2be16;
+  --yellow-light: #fff6cc;
+  --yellow-dark: #5c4800;
+
+  --brand-blue: #4262ff;
+  --blue-pressed: #314ce0;
+
+  --brand-coral: #ff7f5c;
+  --coral-light: #ffe7df;
+  --coral-dark: #7a271a;
+
+  --brand-rose: #ff7ab8;
+  --rose-light: #ffe5f1;
+
+  --brand-teal: #2dd4bf;
+  --teal-light: #dcf7f3;
+  --moss-dark: #0f574f;
+
+  --brand-pink: #ffeaf4;
+  --brand-orange-light: #fff0e2;
+
+  --canvas: #ffffff;
+  --surface: #f5f5f8;
+  --surface-soft: #fafafa;
+  --surface-yellow: #fff8d6;
+  --surface-pricing-featured: #f1efff;
+
+  --hairline: #e2e0ec;
+  --hairline-soft: #eeeef4;
+  --hairline-strong: #c7c5d6;
+
+  --primary: #050038;
+  --ink: #050038;
+  --charcoal: #1e1a4d;
+  --slate: #4c4969;
+  --steel: #686582;
+  --stone: #89869e;
+  --muted: #a6a3b8;
+  --on-dark: #ffffff;
+  --on-dark-muted: rgba(255, 255, 255, 0.74);
+
+  --footer-bg: #050038;
+  --success-accent: #109457;
+  --brand-red: #fef1f2;
+  --brand-red-dark: #d92d47;
+}
+
+@layer base {
+  body {
+    font-family: "Roobert PRO", "Plus Jakarta Sans", "Noto Sans", "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-weight: 400;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .font-mono-text {
+    font-family: "JetBrains Mono", "Noto Sans Bengali", ui-monospace, monospace;
+  }
+}
+
+.whiteboard-canvas {
+  background-color: var(--canvas);
+  background-image: radial-gradient(#dedce8 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.shadow-card {
+  box-shadow: 0 4px 12px 0 rgba(5, 0, 56, 0.06);
+}
+
+.shadow-mockup {
+  box-shadow: 0 12px 32px -4px rgba(5, 0, 56, 0.08);
+}
+
+@keyframes ghostFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-ghost-float {
+  animation: ghostFloat 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ghost-float {
+    animation: none !important;
+  }
+}
