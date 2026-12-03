@@ -1,15 +1,17 @@
-import { AlertTriangle, Eye, ShieldAlert } from "lucide-react";
+import { AlertTriangle, Eye, Flame, Skull } from "lucide-react";
 import { FLAG_META } from "../data/flags";
 import { getLocalizedFlagMeta, UI_COPY, type UiLang } from "../data/i18n";
 import type { FlagType, ScanResult } from "../scanner/types";
+import { SpecimenRivets } from "./SpecimenRivets";
 
 interface RiskBadgeProps {
   result: ScanResult;
   lang: UiLang;
   onSelectFlagType?: (type: FlagType) => void;
+  onExorcise?: () => void;
 }
 
-export function RiskBadge({ result, lang, onSelectFlagType }: RiskBadgeProps) {
+export function RiskBadge({ result, lang, onSelectFlagType, onExorcise }: RiskBadgeProps) {
   const copy = UI_COPY[lang];
   const uniqueTypes = Array.from(new Set(result.findings.map((f) => f.type)));
 
@@ -17,30 +19,33 @@ export function RiskBadge({ result, lang, onSelectFlagType }: RiskBadgeProps) {
     result.level === "high"
       ? {
           title: copy.riskHighTitle,
+          triageTag: copy.riskHighTag,
           subtitle: copy.riskHighSub,
-          cardClass: "bg-[#fef1f2] border-[#d92d47]",
-          pillClass: "bg-[#d92d47] text-white",
-          iconWrap: "bg-white border-[#d92d47]/40 text-[#d92d47]",
-          barColor: "bg-[#d92d47]",
-          Icon: ShieldAlert,
+          cardBorder: "border-[#E25518]/75 shadow-[0_0_28px_rgba(226,85,24,0.22)]",
+          pillClass: "bg-[#E25518] text-[#F5F2EB]",
+          tagClass: "bg-[#E25518]/20 text-[#FF6A26] border-[#E25518]/60 animate-candle-flicker",
+          barColor: "bg-gradient-to-r from-[#E25518] to-[#FF6A26]",
+          Icon: Skull,
         }
       : result.level === "medium"
         ? {
             title: copy.riskMedTitle,
+            triageTag: copy.riskMedTag,
             subtitle: copy.riskMedSub,
-            cardClass: "bg-[#fff8d6] border-[#f2be16]",
-            pillClass: "bg-[#ffd02f] text-[#050038]",
-            iconWrap: "bg-white border-[#f2be16] text-[#5c4800]",
-            barColor: "bg-[#f2be16]",
+            cardBorder: "border-amber-400/60",
+            pillClass: "bg-amber-500 text-[#08070A]",
+            tagClass: "bg-amber-500/15 text-amber-300 border-amber-400/50",
+            barColor: "bg-amber-400",
             Icon: AlertTriangle,
           }
         : {
             title: copy.riskNoneTitle,
+            triageTag: copy.riskNoneTag,
             subtitle: copy.riskNoneSub,
-            cardClass: "bg-[#dcf7f3] border-[#2dd4bf]",
-            pillClass: "bg-[#0f574f] text-white",
-            iconWrap: "bg-white border-[#2dd4bf] text-[#0f574f]",
-            barColor: "bg-[#109457]",
+            cardBorder: "border-[#7CFF4E]/45",
+            pillClass: "bg-[#7CFF4E]/20 text-[#7CFF4E] border border-[#7CFF4E]/50",
+            tagClass: "bg-[#7CFF4E]/15 text-[#7CFF4E] border-[#7CFF4E]/40",
+            barColor: "bg-[#7CFF4E]",
             Icon: Eye,
           };
 
@@ -49,32 +54,50 @@ export function RiskBadge({ result, lang, onSelectFlagType }: RiskBadgeProps) {
   return (
     <section
       aria-live="polite"
-      className={`rounded-[16px] border p-5 sm:p-6 ${config.cardClass}`}
+      className={`relative rounded-2xl border bg-[#121016] p-5 sm:p-6 ${config.cardBorder}`}
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <SpecimenRivets />
+
+      <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-start gap-3.5">
-          <div className={`p-2.5 rounded-full border shrink-0 ${config.iconWrap}`}>
+          <div className="p-2.5 rounded-xl bg-[#0D0B10] border border-dashed border-[#2E2A38] text-[#FF6A26] shrink-0">
             <Icon className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="text-[20px] sm:text-[22px] font-medium text-[#050038]">
+              <h2 className="font-display text-xl sm:text-2xl font-semibold text-[#F5F2EB]">
                 {config.title}
               </h2>
               <span
-                className={`inline-flex items-center px-3 py-1 rounded-full text-[13px] font-semibold ${config.pillClass}`}
+                className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border uppercase tracking-wider ${config.tagClass}`}
+              >
+                {config.triageTag}
+              </span>
+              <span
+                className={`inline-flex items-center px-3 py-0.5 rounded-full text-xs font-semibold ${config.pillClass}`}
               >
                 {copy.scoreLabel} {result.score}/100
               </span>
             </div>
-            <p className="mt-1 text-[14px] sm:text-[16px] text-[#1e1a4d] leading-[1.5]">
+            <p className="mt-1.5 text-sm sm:text-base text-[#9A93A6] leading-relaxed">
               {config.subtitle}
             </p>
           </div>
         </div>
+
+        {uniqueTypes.length > 0 && onExorcise && (
+          <button
+            type="button"
+            onClick={onExorcise}
+            className="pumpkin-cta min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer shrink-0"
+          >
+            <Flame className="w-4 h-4" aria-hidden="true" />
+            {copy.exorciseBtn}
+          </button>
+        )}
       </div>
 
-      <div className="mt-4 h-2 w-full rounded-full bg-white/85 overflow-hidden border border-[#e2e0ec]">
+      <div className="mt-4 h-2 w-full rounded-full bg-[#08070A] overflow-hidden border border-[#2E2A38]">
         <div
           className={`h-full rounded-full ${config.barColor} transition-all duration-200`}
           style={{ width: `${Math.max(result.score, result.score === 0 ? 0 : 6)}%` }}
@@ -90,10 +113,11 @@ export function RiskBadge({ result, lang, onSelectFlagType }: RiskBadgeProps) {
                 key={type}
                 type="button"
                 onClick={() => onSelectFlagType?.(type)}
-                className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium bg-white border border-[#c7c5d6] text-[#050038] active:bg-[#f5f5f8] cursor-pointer"
+                className="min-h-[36px] inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium bg-[#0D0B10] border border-dashed border-[#2E2A38] text-[#F5F2EB] hover:border-[#E25518] cursor-pointer transition-colors"
               >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#7CFF4E]" />
                 <span>{meta.label}</span>
-                <span className="font-semibold text-[#4262ff]">+{FLAG_META[type].points}</span>
+                <span className="font-semibold text-[#FF6A26]">+{FLAG_META[type].points}</span>
               </button>
             );
           })}

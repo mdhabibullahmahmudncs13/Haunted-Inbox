@@ -1,5 +1,5 @@
-import { maskMessage } from "../src/scanner/mask";
-import type { FlagType } from "../src/scanner/types";
+import { maskMessage } from "./_mask.js";
+import type { FlagType } from "../src/scanner/types.js";
 
 interface ApiRequest {
   method?: string;

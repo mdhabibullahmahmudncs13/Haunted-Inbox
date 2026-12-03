@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { AiExplainPanel } from "./components/AiExplainPanel";
-import { GhostIcon } from "./components/GhostIcon";
 import { GhostInspector } from "./components/GhostInspector";
 import { GhostText } from "./components/GhostText";
 import { MessageInput } from "./components/MessageInput";
 import { NextSteps } from "./components/NextSteps";
 import { RiskBadge } from "./components/RiskBadge";
 import { ShareWarningCard } from "./components/ShareWarningCard";
+import { SpookyEmblem } from "./components/SpecimenRivets";
+import { ThreeBackdrop } from "./components/ThreeBackdrop";
 import { UI_COPY, type UiLang } from "./data/i18n";
 import { SAMPLE_MESSAGES, type SampleMessage } from "./data/samples";
 import { scanMessage } from "./scanner/score";
@@ -57,66 +58,56 @@ export function App() {
     }
   }
 
-  function scrollToScanner() {
-    document.getElementById("scanner-desk")?.scrollIntoView({ behavior: "smooth" });
+  function scrollToSection(id: string) {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   }
 
   const uniqueFlagTypes = Array.from(new Set(scanResult.findings.map((f) => f.type)));
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#050038]">
-      {/* Sticky black promo strip above top nav */}
-      <div className="bg-[#050038] text-white text-[14px] font-medium px-4 py-2.5 text-center">
-        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[12px] font-semibold bg-[#ffd02f] text-[#050038] mr-2.5">
-          {copy.promoBadge}
-        </span>
-        <span className="text-white/95">{copy.promoText}</span>
-      </div>
+    <div className="min-h-screen flex flex-col bg-[#08070A] text-[#F5F2EB]">
+      {/* Minimalist Top Navbar matching reference layout + 1px divider */}
+      <header className="sticky top-0 z-30 bg-[#08070A]/90 backdrop-blur-md border-b border-[#2E2A38]">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+          <a href="#top" className="flex items-center gap-2.5 focus:outline-none shrink-0">
+            <SpookyEmblem className="w-8 h-8" />
+            <span className="font-gothic text-base sm:text-lg font-bold tracking-wide text-[#F5F2EB]">
+              {copy.brandName}
+            </span>
+          </a>
 
-      {/* Sticky white top nav */}
-      <header className="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-[#eeeef4]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-6 min-w-0">
-            <a href="#top" className="flex items-center gap-2.5 focus:outline-none shrink-0">
-              <span className="w-9 h-9 rounded-[8px] bg-[#ffd02f] text-[#050038] flex items-center justify-center shrink-0">
-                <GhostIcon className="w-5 h-5" />
-              </span>
-              <span className="text-[17px] sm:text-[18px] font-medium tracking-[-0.3px] text-[#050038] truncate">
-                {copy.brandName}
-              </span>
+          <nav
+            aria-label="Primary"
+            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#9A93A6]"
+          >
+            <a href="#scanner-desk" className="hover:text-[#F5F2EB] transition-colors">
+              {copy.navInbox}
             </a>
-
-            <nav
-              aria-label="Primary"
-              className="hidden md:flex items-center gap-5 text-[14px] font-medium text-[#4c4969]"
-            >
-              <a href="#scanner-desk" className="hover:text-[#050038]">
-                {copy.navScanner}
-              </a>
-              <a href="#safety-cards" className="hover:text-[#050038]">
-                {copy.navHowItWorks}
-              </a>
-              <a href="#footer-info" className="hover:text-[#050038]">
-                {copy.navSafety}
-              </a>
-            </nav>
-          </div>
+            <a href="#crypt-archive" className="hover:text-[#F5F2EB] transition-colors">
+              {copy.navCrypt}
+            </a>
+            <a href="#safety-cards" className="hover:text-[#F5F2EB] transition-colors">
+              {copy.navLabRules}
+            </a>
+            <a href="#exorcise-section" className="hover:text-[#F5F2EB] transition-colors">
+              {copy.navExorcise}
+            </a>
+          </nav>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            {/* Two-state pill toggle for English / Bangla interface */}
             <div
               role="group"
               aria-label="Interface language"
-              className="inline-flex items-center rounded-full bg-[#f5f5f8] p-1 border border-[#e2e0ec]"
+              className="inline-flex items-center rounded-full bg-[#121016] p-1 border border-[#2E2A38]"
             >
               <button
                 type="button"
                 onClick={() => setLang("en")}
                 aria-pressed={lang === "en"}
-                className={`min-h-[34px] px-3 py-1 rounded-full text-[13px] font-medium transition-colors cursor-pointer ${
+                className={`min-h-[32px] px-2.5 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                   lang === "en"
-                    ? "bg-[#050038] text-white"
-                    : "text-[#686582] hover:text-[#050038]"
+                    ? "bg-[#E25518] text-[#F5F2EB]"
+                    : "text-[#9A93A6] hover:text-[#F5F2EB]"
                 }`}
               >
                 EN
@@ -125,10 +116,10 @@ export function App() {
                 type="button"
                 onClick={() => setLang("bn")}
                 aria-pressed={lang === "bn"}
-                className={`min-h-[34px] px-3 py-1 rounded-full text-[13px] font-medium transition-colors cursor-pointer ${
+                className={`min-h-[32px] px-2.5 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                   lang === "bn"
-                    ? "bg-[#050038] text-white"
-                    : "text-[#686582] hover:text-[#050038]"
+                    ? "bg-[#E25518] text-[#F5F2EB]"
+                    : "text-[#9A93A6] hover:text-[#F5F2EB]"
                 }`}
               >
                 বাংলা
@@ -137,8 +128,8 @@ export function App() {
 
             <button
               type="button"
-              onClick={scrollToScanner}
-              className="hidden sm:inline-flex min-h-[40px] px-5 py-2 rounded-full bg-[#050038] active:bg-[#1e1a4d] text-white text-[14px] font-medium cursor-pointer"
+              onClick={() => scrollToSection("scanner-desk")}
+              className="hidden sm:inline-flex min-h-[38px] items-center px-5 py-1.5 rounded-full border border-[#E25518] bg-transparent text-[#F5F2EB] text-sm font-medium hover:bg-[#E25518]/15 hover:shadow-[0_0_18px_rgba(226,85,24,0.35)] transition-all cursor-pointer"
             >
               {copy.navCta}
             </button>
@@ -147,35 +138,52 @@ export function App() {
       </header>
 
       <main id="top" className="flex-1">
-        {/* Hero band on stark white canvas */}
-        <section className="max-w-[1280px] mx-auto px-4 sm:px-8 pt-10 pb-8 sm:pt-14 sm:pb-10 text-center">
-          <h1 className="text-[36px] sm:text-[48px] lg:text-[60px] font-medium leading-[1.08] tracking-[-1.2px] text-[#050038] max-w-3xl mx-auto">
-            {copy.heroTitle}
-          </h1>
-          <p className="mt-4 text-[16px] sm:text-[18px] font-normal leading-[1.5] text-[#4c4969] max-w-2xl mx-auto">
-            {copy.heroSubtitle}
-          </p>
+        {/* Full-bleed Gothic Graveyard × Frankenstein Lab Hero with procedural Three.js scene */}
+        <section className="relative min-h-[470px] sm:min-h-[540px] flex flex-col justify-between overflow-hidden border-b border-[#2E2A38]">
+          <ThreeBackdrop />
+          <div aria-hidden="true" className="hero-ember-fog absolute inset-0" />
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={scrollToScanner}
-              className="min-h-[44px] px-6 py-3 rounded-full bg-[#050038] active:bg-[#1e1a4d] text-white text-[14px] font-medium cursor-pointer"
-            >
-              {copy.heroPrimaryCta}
-            </button>
-            <button
-              type="button"
-              onClick={() => handleSelectSample(SAMPLE_MESSAGES[1])}
-              className="min-h-[44px] px-6 py-3 rounded-full border border-[#c7c5d6] bg-transparent text-[#050038] text-[14px] font-medium active:bg-[#f5f5f8] cursor-pointer"
-            >
-              {copy.heroSecondaryCta}
-            </button>
+          <div className="relative z-10 max-w-[1240px] w-full mx-auto px-4 sm:px-8 pt-12 pb-10 sm:pt-16 sm:pb-12 flex-1 flex flex-col justify-between">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#121016]/85 border border-[#2E2A38] text-xs font-medium text-[#9A93A6] mb-5">
+                <span className="w-2 h-2 rounded-full bg-[#7CFF4E] animate-bio-pulse" />
+                <span>{copy.promoBadge} • {copy.noLogin}</span>
+              </div>
+
+              <h1 className="font-gothic text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.12] tracking-wide text-[#F5F2EB] drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
+                {copy.heroTitle}
+              </h1>
+
+              <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#9A93A6] max-w-xl">
+                {copy.heroSubtitle}
+              </p>
+            </div>
+
+            {/* Lower-third centered burnt-orange CTA */}
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => scrollToSection("scanner-desk")}
+                className="pumpkin-cta min-h-[48px] px-8 py-3 rounded-full text-base font-semibold tracking-wide cursor-pointer shadow-[0_0_24px_rgba(226,85,24,0.35)]"
+              >
+                {copy.heroPrimaryCta}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  handleSelectSample(SAMPLE_MESSAGES[1]);
+                  scrollToSection("scanner-desk");
+                }}
+                className="min-h-[48px] px-6 py-3 rounded-full border border-[#E25518]/80 bg-[#08070A]/70 text-[#F5F2EB] text-sm font-medium hover:bg-[#E25518]/15 cursor-pointer transition-colors"
+              >
+                {copy.heroSecondaryCta}
+              </button>
+            </div>
           </div>
         </section>
 
-        {/* Interactive workspace */}
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-8 pb-16 space-y-6">
+        {/* Interactive Frankenstein Triage Workspace */}
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-8 py-10 space-y-6">
           <MessageInput
             value={draftText}
             activeSampleId={activeSampleId}
@@ -191,7 +199,12 @@ export function App() {
 
           {hasScanned && (
             <div className="space-y-6">
-              <RiskBadge result={scanResult} lang={lang} onSelectFlagType={handleSelectFlagType} />
+              <RiskBadge
+                result={scanResult}
+                lang={lang}
+                onSelectFlagType={handleSelectFlagType}
+                onExorcise={() => scrollToSection("exorcise-section")}
+              />
 
               <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
                 <div className="lg:col-span-3">
@@ -227,22 +240,23 @@ export function App() {
         </div>
       </main>
 
-      {/* Dark footer region */}
-      <footer id="footer-info" className="bg-[#050038] text-white py-12 sm:py-16 px-4 sm:px-8">
-        <div className="max-w-[1280px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+      <footer className="border-t border-dashed border-[#2E2A38] bg-[#08070A] py-10 px-4 sm:px-8">
+        <div className="max-w-[1240px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-7 h-7 rounded-[6px] bg-[#ffd02f] text-[#050038] flex items-center justify-center">
-                <GhostIcon className="w-4 h-4" />
+              <SpookyEmblem className="w-6 h-6" />
+              <span className="font-gothic text-sm font-bold text-[#F5F2EB]">
+                {copy.brandName}
               </span>
-              <span className="text-[16px] font-medium text-white">{copy.brandName}</span>
             </div>
-            <p className="text-[14px] text-white/75 leading-[1.5]">{copy.footerTagline}</p>
+            <p className="text-xs sm:text-sm text-[#9A93A6] leading-relaxed">
+              {copy.footerTagline}
+            </p>
           </div>
 
           <div>
-            <h3 className="text-[16px] font-medium text-white mb-3">{copy.footerColFlags}</h3>
-            <ul className="space-y-1.5 text-[14px] text-white/75">
+            <h3 className="text-sm font-semibold text-[#F5F2EB] mb-2.5">{copy.footerColFlags}</h3>
+            <ul className="space-y-1.5 text-xs sm:text-sm text-[#9A93A6]">
               <li>OTP / PIN requests (60 pts)</li>
               <li>Suspicious links (35 pts)</li>
               <li>Advance fees (35 pts)</li>
@@ -251,8 +265,8 @@ export function App() {
           </div>
 
           <div>
-            <h3 className="text-[16px] font-medium text-white mb-3">{copy.footerColSafety}</h3>
-            <ul className="space-y-1.5 text-[14px] text-white/75">
+            <h3 className="text-sm font-semibold text-[#F5F2EB] mb-2.5">{copy.footerColSafety}</h3>
+            <ul className="space-y-1.5 text-xs sm:text-sm text-[#9A93A6]">
               <li>Never marks a message safe</li>
               <li>Never opens or linkifies URLs</li>
               <li>Zero message storage</li>
@@ -261,10 +275,10 @@ export function App() {
           </div>
 
           <div>
-            <h3 className="text-[16px] font-medium text-white mb-3">{copy.footerColProject}</h3>
-            <ul className="space-y-1.5 text-[14px] text-white/75">
-              <li>Kiroween 2026 Costume Contest</li>
-              <li>Vitest + fast-check verified</li>
+            <h3 className="text-sm font-semibold text-[#F5F2EB] mb-2.5">{copy.footerColProject}</h3>
+            <ul className="space-y-1.5 text-xs sm:text-sm text-[#9A93A6]">
+              <li>Costume Contest Entry</li>
+              <li>Procedural Three.js Diorama</li>
               <li>MIT Open Source License</li>
             </ul>
           </div>

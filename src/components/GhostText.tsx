@@ -2,6 +2,7 @@ import { getLocalizedFlagMeta, UI_COPY, type UiLang } from "../data/i18n";
 import { buildTextSegments } from "../scanner/ranges";
 import type { Finding, FlagType } from "../scanner/types";
 import { GhostIcon } from "./GhostIcon";
+import { SpecimenRivets } from "./SpecimenRivets";
 
 interface GhostTextProps {
   text: string;
@@ -11,13 +12,13 @@ interface GhostTextProps {
   onSelectFinding: (finding: Finding) => void;
 }
 
-const STICKY_HIGHLIGHT_STYLE: Record<FlagType, string> = {
-  credential_request: "bg-[#ffe5f1] border-[#ff7ab8] text-[#050038]",
-  suspicious_link: "bg-[#f1efff] border-[#4262ff] text-[#050038]",
-  advance_payment: "bg-[#ffe7df] border-[#ff7f5c] text-[#050038]",
-  unexpected_reward: "bg-[#fff6cc] border-[#f2be16] text-[#050038]",
-  urgency_threat: "bg-[#fff0e2] border-[#ff7f5c] text-[#050038]",
-  impersonation: "bg-[#dcf7f3] border-[#2dd4bf] text-[#050038]",
+const SPECIMEN_HIGHLIGHT_STYLE: Record<FlagType, string> = {
+  credential_request: "bg-[#E25518]/20 border-[#E25518] text-[#F5F2EB]",
+  suspicious_link: "bg-[#7CFF4E]/15 border-[#7CFF4E]/80 text-[#F5F2EB]",
+  advance_payment: "bg-amber-500/20 border-amber-400/80 text-[#F5F2EB]",
+  unexpected_reward: "bg-orange-400/20 border-orange-300/75 text-[#F5F2EB]",
+  urgency_threat: "bg-rose-500/20 border-rose-400/75 text-[#F5F2EB]",
+  impersonation: "bg-purple-500/20 border-purple-400/75 text-[#F5F2EB]",
 };
 
 function isSameFinding(a: Finding | null, b: Finding | null): boolean {
@@ -38,26 +39,29 @@ export function GhostText({
   return (
     <section
       aria-labelledby="letter-heading"
-      className="rounded-[16px] border border-[#eeeef4] bg-white p-5 sm:p-6 shadow-mockup"
+      className="lab-specimen-card rounded-2xl p-5 sm:p-6"
     >
+      <SpecimenRivets />
+
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#ffd02f] text-[#050038]">
+          <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#E25518]/15 border border-[#E25518]/50 text-[#FF6A26]">
             <GhostIcon className="w-4 h-4 animate-ghost-float" />
           </span>
-          <h2 id="letter-heading" className="text-[18px] sm:text-[22px] font-medium text-[#050038]">
+          <h2 id="letter-heading" className="font-display text-lg sm:text-xl font-semibold text-[#F5F2EB]">
             {copy.boardHeading}
           </h2>
         </div>
 
-        <span className="inline-flex items-center px-3 py-1 rounded-full text-[13px] font-semibold bg-[#fff8d6] text-[#5c4800]">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#0D0B10] border border-dashed border-[#2E2A38] text-[#7CFF4E]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#7CFF4E] animate-bio-pulse" />
           {findings.length} {findings.length === 1 ? copy.ghostSingular : copy.ghostPlural}{" "}
           {copy.foundWord}
         </span>
       </div>
 
-      {/* Rendered strictly as React text nodes inside a Miro-style whiteboard surface */}
-      <div className="whiteboard-canvas rounded-[12px] border border-[#e2e0ec] p-4 sm:p-5 font-mono-text text-[16px] leading-[1.8] text-[#050038] whitespace-pre-wrap break-words">
+      {/* Rendered strictly as React text nodes — never HTML, never clickable links */}
+      <div className="rounded-xl border border-dashed border-[#2E2A38] bg-[#0D0B10] p-4 sm:p-5 font-mono-text text-base leading-8 text-[#F5F2EB] whitespace-pre-wrap break-words">
         {segments.map((seg) => {
           const primary = seg.primaryFinding;
           if (!primary) {
@@ -66,7 +70,7 @@ export function GhostText({
 
           const isSelected = seg.findings.some((f) => isSameFinding(f, selectedFinding));
           const meta = getLocalizedFlagMeta(primary.type, lang);
-          const colorClasses = STICKY_HIGHLIGHT_STYLE[primary.type];
+          const colorClasses = SPECIMEN_HIGHLIGHT_STYLE[primary.type];
 
           return (
             <button
@@ -75,11 +79,11 @@ export function GhostText({
               onClick={() => onSelectFinding(primary)}
               aria-expanded={isSelected}
               aria-label={`${meta.label}: ${seg.text}`}
-              className={`inline align-baseline text-left rounded-[6px] border px-1.5 py-0.5 mx-0.5 transition-all duration-150 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#4262ff] ${colorClasses} ${
-                isSelected ? "ring-2 ring-[#4262ff] shadow-card" : ""
+              className={`inline align-baseline text-left rounded-md border px-1.5 py-0.5 mx-0.5 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7CFF4E] ${colorClasses} ${
+                isSelected ? "ring-2 ring-[#7CFF4E] shadow-[0_0_16px_rgba(124,255,78,0.28)]" : ""
               }`}
             >
-              <GhostIcon className="inline-block w-3.5 h-3.5 mr-1 -mt-0.5 text-[#050038]" />
+              <GhostIcon className="inline-block w-3.5 h-3.5 mr-1 -mt-0.5 text-[#7CFF4E]" />
               <span>{seg.text}</span>
             </button>
           );
@@ -96,10 +100,10 @@ export function GhostText({
                 key={`${finding.type}-${finding.start}-${finding.end}-${idx}`}
                 type="button"
                 onClick={() => onSelectFinding(finding)}
-                className={`min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium border transition-colors duration-150 cursor-pointer ${
+                className={`min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
                   active
-                    ? "bg-[#050038] border-[#050038] text-white"
-                    : "bg-white border-[#e2e0ec] text-[#686582] hover:border-[#c7c5d6] hover:text-[#050038]"
+                    ? "bg-[#E25518] border-[#FF6A26] text-[#F5F2EB] shadow-[0_0_14px_rgba(226,85,24,0.35)]"
+                    : "bg-[#0D0B10] border-dashed border-[#2E2A38] text-[#9A93A6] hover:border-[#E25518] hover:text-[#F5F2EB]"
                 }`}
               >
                 <GhostIcon className="w-3.5 h-3.5 shrink-0" />

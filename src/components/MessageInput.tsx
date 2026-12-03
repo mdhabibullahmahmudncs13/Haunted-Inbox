@@ -1,6 +1,7 @@
-import { Eraser, Lock, ScanSearch } from "lucide-react";
+import { Flame, Lock, Zap } from "lucide-react";
 import { UI_COPY, type UiLang } from "../data/i18n";
 import { SAMPLE_MESSAGES, type SampleMessage } from "../data/samples";
+import { SpecimenRivets } from "./SpecimenRivets";
 
 interface MessageInputProps {
   value: string;
@@ -27,27 +28,31 @@ export function MessageInput({
     <section
       id="scanner-desk"
       aria-labelledby="input-heading"
-      className="rounded-[16px] border border-[#eeeef4] bg-white p-5 sm:p-6 shadow-card"
+      className="lab-specimen-card rounded-2xl p-5 sm:p-7"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[13px] font-semibold bg-[#fff8d6] text-[#5c4800]">
+      <SpecimenRivets />
+
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold uppercase tracking-wider bg-[#E25518]/15 border border-[#E25518]/50 text-[#FF6A26]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#7CFF4E] animate-bio-pulse" />
             {copy.inputStep}
           </span>
-          <h2 id="input-heading" className="text-[18px] sm:text-[22px] font-medium text-[#050038]">
+          <h2 id="input-heading" className="font-display text-lg sm:text-xl font-semibold text-[#F5F2EB]">
             {copy.inputHeading}
           </h2>
         </div>
 
-        <span className="inline-flex items-center gap-1.5 text-[13px] font-normal text-[#686582]">
-          <Lock className="w-3.5 h-3.5 text-[#4262ff]" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5 text-xs text-[#9A93A6]">
+          <Lock className="w-3.5 h-3.5 text-[#7CFF4E]" aria-hidden="true" />
           {copy.inputPrivacy}
         </span>
       </div>
 
+      {/* Stitched Specimen Inbox Rows */}
       <div className="mb-4">
-        <p className="text-[13px] text-[#4c4969] mb-2.5">{copy.samplesLabel}</p>
-        <div className="flex flex-wrap gap-2">
+        <p className="text-xs text-[#9A93A6] mb-2.5">{copy.samplesLabel}</p>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           {SAMPLE_MESSAGES.map((sample) => {
             const isActive = activeSampleId === sample.id;
             return (
@@ -55,19 +60,26 @@ export function MessageInput({
                 key={sample.id}
                 type="button"
                 onClick={() => onSelectSample(sample)}
-                className={`min-h-[44px] px-4 py-2 rounded-full text-[14px] font-medium border transition-colors duration-150 cursor-pointer ${
+                className={`min-h-[52px] relative rounded-xl px-4 py-2.5 text-left border transition-all cursor-pointer ${
                   isActive
-                    ? "bg-[#050038] border-[#050038] text-white"
-                    : "bg-white border-[#e2e0ec] text-[#686582] hover:border-[#c7c5d6] hover:text-[#050038]"
+                    ? "bg-[#1A1622] border-[#E25518] shadow-[0_0_20px_rgba(226,85,24,0.22)]"
+                    : "bg-[#0D0B10] border-dashed border-[#2E2A38] hover:border-[#E25518]/65"
                 }`}
               >
-                <span>{sample.label}</span>
-                <span
-                  className={`ml-1.5 text-[12px] font-normal ${
-                    isActive ? "text-white/75" : "text-[#89869e]"
-                  }`}
-                >
-                  ({sample.language})
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-medium text-[#F5F2EB] truncate">
+                    {sample.label}
+                  </span>
+                  <span
+                    className={`w-2 h-2 rounded-full shrink-0 ${
+                      isActive
+                        ? "bg-[#7CFF4E] animate-bio-pulse"
+                        : "bg-[#E25518] animate-candle-flicker"
+                    }`}
+                  />
+                </div>
+                <span className="block text-[11px] text-[#9A93A6] mt-0.5">
+                  {sample.language} Specimen
                 </span>
               </button>
             );
@@ -84,11 +96,11 @@ export function MessageInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={copy.inputPlaceholder}
-        className="w-full rounded-[8px] border border-[#c7c5d6] bg-white px-4 py-3 text-[16px] leading-[1.5] text-[#050038] placeholder:text-[#a6a3b8] focus:outline-none focus:border-2 focus:border-[#4262ff] resize-y"
+        className="w-full rounded-xl border border-dashed border-[#2E2A38] bg-[#0D0B10] px-4 py-3 text-base leading-relaxed text-[#F5F2EB] placeholder:text-[#9A93A6]/60 focus:outline-none focus:border-solid focus:border-[#E25518] focus:shadow-[0_0_18px_rgba(226,85,24,0.25)] resize-y"
       />
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <span className="text-[13px] text-[#686582]">
+        <span className="text-xs text-[#9A93A6]">
           {value.length} {copy.charsSuffix}
         </span>
 
@@ -97,9 +109,9 @@ export function MessageInput({
             type="button"
             onClick={onClear}
             disabled={!value}
-            className="min-h-[44px] flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-[#c7c5d6] bg-transparent text-[14px] font-medium text-[#050038] active:bg-[#f5f5f8] disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-150 cursor-pointer"
+            className="min-h-[44px] flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-[#2E2A38] bg-[#0D0B10] text-sm font-medium text-[#F5F2EB] hover:border-[#E25518] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
-            <Eraser className="w-4 h-4" aria-hidden="true" />
+            <Flame className="w-4 h-4 text-[#E25518]" aria-hidden="true" />
             {copy.clearBtn}
           </button>
 
@@ -107,9 +119,9 @@ export function MessageInput({
             type="button"
             onClick={onScan}
             disabled={!value.trim()}
-            className="min-h-[44px] flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#050038] active:bg-[#1e1a4d] text-[14px] font-medium text-white disabled:bg-[#e2e0ec] disabled:text-[#a6a3b8] disabled:cursor-not-allowed transition-colors duration-150 cursor-pointer"
+            className="pumpkin-cta min-h-[44px] flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
-            <ScanSearch className="w-4 h-4" aria-hidden="true" />
+            <Zap className="w-4 h-4 text-[#7CFF4E]" aria-hidden="true" />
             {copy.scanBtn}
           </button>
         </div>

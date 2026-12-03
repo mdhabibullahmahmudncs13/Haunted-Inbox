@@ -12,9 +12,9 @@ describe("shareable warning card & localization", () => {
     const card = buildShareCardData(sample, result, "en");
 
     expect(card.maskedExcerpt).not.toContain("01700000000");
-    expect(card.maskedExcerpt).not.toContain("https://bkash-kyc-example.xyz");
+    expect(card.maskedExcerpt).not.toContain("https://wallet-kyc-example.xyz");
     expect(card.shareText).not.toContain("01700000000");
-    expect(card.shareText).not.toContain("https://bkash-kyc-example.xyz");
+    expect(card.shareText).not.toContain("https://wallet-kyc-example.xyz");
     expect(card.shareText).toContain("[link omitted]");
     expect(card.shareText).toContain("[phone omitted]");
     expect(card.riskTitle).toBe("High Risk");

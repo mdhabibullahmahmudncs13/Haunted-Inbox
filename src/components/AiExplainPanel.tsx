@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { AlertCircle, Lock, Sparkles } from "lucide-react";
+import { AlertCircle, Lock, Zap } from "lucide-react";
 import { UI_COPY, type UiLang } from "../data/i18n";
 import { maskMessage } from "../scanner/mask";
 import type { FlagType } from "../scanner/types";
+import { ElectricSparkSpinner, SpecimenRivets } from "./SpecimenRivets";
 
 interface AiExplainPanelProps {
   scannedText: string;
@@ -21,7 +22,6 @@ export function AiExplainPanel({ scannedText, flagTypes, lang }: AiExplainPanelP
 
   const maskedPreview = maskMessage(scannedText).slice(0, MAX_PREVIEW_CHARS);
 
-  // Reset AI explanation whenever a new message is scanned
   useEffect(() => {
     setStatus("idle");
     setExplanation("");
@@ -68,46 +68,48 @@ export function AiExplainPanel({ scannedText, flagTypes, lang }: AiExplainPanelP
   return (
     <section
       aria-labelledby="ai-explain-heading"
-      className="rounded-[16px] border border-[#eeeef4] bg-white p-5 sm:p-6 shadow-card"
+      className="lab-specimen-card rounded-2xl p-5 sm:p-6"
     >
+      <SpecimenRivets />
+
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[13px] font-semibold bg-[#f1efff] text-[#4262ff]">
-            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#7CFF4E]/15 border border-[#7CFF4E]/45 text-[#7CFF4E]">
+            <Zap className="w-3.5 h-3.5" aria-hidden="true" />
             {copy.aiBadge}
           </span>
-          <h2 id="ai-explain-heading" className="text-[18px] sm:text-[22px] font-medium text-[#050038]">
+          <h2 id="ai-explain-heading" className="font-display text-lg sm:text-xl font-semibold text-[#F5F2EB]">
             {copy.aiHeading}
           </h2>
         </div>
 
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[13px] font-semibold bg-[#fff8d6] text-[#5c4800]">
-          <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#0D0B10] border border-[#2E2A38] text-[#9A93A6]">
+          <Lock className="w-3.5 h-3.5 text-[#7CFF4E]" aria-hidden="true" />
           {copy.aiPrivacyBadge}
         </span>
       </div>
 
-      <p className="text-[14px] text-[#4c4969] leading-[1.5]">{copy.aiDesc}</p>
+      <p className="text-sm text-[#9A93A6] leading-relaxed">{copy.aiDesc}</p>
 
-      <div className="mt-3.5 rounded-[12px] border border-[#e2e0ec] bg-[#f5f5f8] p-3.5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.5px] text-[#686582] mb-1.5">
+      <div className="mt-3.5 rounded-xl border border-dashed border-[#2E2A38] bg-[#0D0B10] p-3.5">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#9A93A6] mb-1.5">
           {copy.aiPreviewLabel}
         </p>
-        <p className="font-mono-text text-[13px] leading-[1.6] text-[#050038] whitespace-pre-wrap break-words">
+        <p className="font-mono-text text-xs sm:text-sm leading-relaxed text-[#F5F2EB] whitespace-pre-wrap break-words">
           {maskedPreview}
         </p>
       </div>
 
-      <label className="mt-4 flex items-start gap-2.5 text-[14px] text-[#050038] cursor-pointer select-none">
+      <label className="mt-4 flex items-start gap-2.5 text-sm text-[#F5F2EB] cursor-pointer select-none">
         <input
           type="checkbox"
           checked={consented}
           onChange={(e) => setConsented(e.target.checked)}
-          className="mt-1 h-4 w-4 rounded border-[#c7c5d6] accent-[#4262ff]"
+          className="mt-1 h-4 w-4 rounded border-[#2E2A38] accent-[#7CFF4E]"
         />
         <span>
           {copy.aiConsentText}{" "}
-          <code className="font-mono-text text-[13px]">/api/explain</code>
+          <code className="font-mono-text text-xs text-[#7CFF4E]">/api/explain</code>
         </span>
       </label>
 
@@ -116,22 +118,31 @@ export function AiExplainPanel({ scannedText, flagTypes, lang }: AiExplainPanelP
           type="button"
           onClick={handleRequestExplanation}
           disabled={!consented || !maskedPreview.trim() || status === "loading"}
-          className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#4262ff] active:bg-[#314ce0] text-white text-[14px] font-medium disabled:bg-[#e2e0ec] disabled:text-[#a6a3b8] disabled:cursor-not-allowed transition-colors duration-150 cursor-pointer"
+          className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full border border-[#7CFF4E] bg-[#7CFF4E]/15 text-[#7CFF4E] text-sm font-semibold hover:bg-[#7CFF4E]/25 hover:shadow-[0_0_20px_rgba(124,255,78,0.28)] disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
         >
-          <Sparkles className="w-4 h-4" aria-hidden="true" />
-          {status === "loading" ? copy.aiBtnLoading : copy.aiBtnIdle}
+          {status === "loading" ? (
+            <>
+              <ElectricSparkSpinner />
+              <span>{copy.aiBtnLoading}</span>
+            </>
+          ) : (
+            <>
+              <Zap className="w-4 h-4" aria-hidden="true" />
+              <span>{copy.aiBtnIdle}</span>
+            </>
+          )}
         </button>
       </div>
 
       {status === "success" && explanation && (
         <div
           aria-live="polite"
-          className="mt-4 rounded-[12px] border-2 border-[#4262ff] bg-[#f1efff] p-4"
+          className="mt-4 rounded-xl border border-[#7CFF4E]/60 bg-[#0D0B10] p-4 shadow-[0_0_20px_rgba(124,255,78,0.14)]"
         >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.5px] text-[#4262ff] mb-1.5">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7CFF4E] mb-1.5">
             {copy.aiSummaryLabel}
           </p>
-          <p className="text-[14px] sm:text-[16px] text-[#050038] leading-[1.5] whitespace-pre-wrap">
+          <p className="text-sm sm:text-base text-[#F5F2EB] leading-relaxed whitespace-pre-wrap">
             {explanation}
           </p>
         </div>
@@ -140,7 +151,7 @@ export function AiExplainPanel({ scannedText, flagTypes, lang }: AiExplainPanelP
       {status === "error" && errorMsg && (
         <div
           role="status"
-          className="mt-4 flex items-start gap-2.5 rounded-[12px] border border-[#f2be16] bg-[#fff8d6] p-3.5 text-[14px] text-[#5c4800]"
+          className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#E25518]/60 bg-[#0D0B10] p-3.5 text-sm text-[#FF6A26]"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <span>{errorMsg}</span>
